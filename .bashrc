@@ -63,7 +63,6 @@ for x in `find $HOME/usr/local -maxdepth 1 | grep -v "\(bin\|include\|lib\|share
 # aliases
 # ========================================================================
 
-alias astronvim='NVIM_APPNAME=astronvim nvim'
 alias df='df -h'
 alias grep='grep --color'
 alias dstat='dstat -t -c -l -d -Dsdc -r --postgres-conn'

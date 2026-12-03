@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+set -eu
+
+# Resolve the checkout even when the launcher or ~/usr/bin is a symlink.
+script=$(realpath "$0")
+profile=$(realpath "$(dirname "$script")/../../.config/nvim-lab")
+config_home=${XDG_CONFIG_HOME:-"$HOME/.config"}
+target=$config_home/nvim-lab
+
+mkdir -p "$config_home"
+if [[ ! -e "$target" && ! -L "$target" ]]; then
+    # Give ln the parent directory so concurrent launches cannot nest links.
+    ln -s "$profile" "$config_home/" || [[ "$target" -ef "$profile" ]]
+fi
+if [[ ! "$target" -ef "$profile" ]]; then
+    echo "nvim-lab: $target already exists and does not point to $profile" >&2
+    exit 1
+fi
+
+export NVIM_APPNAME=nvim-lab
+exec nvim "$@"

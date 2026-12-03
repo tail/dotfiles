@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -eu
+
+script=$(realpath "$0")
+exec nvim -l "$(dirname "$script")/../../.config/nvim-lab/tests/smoke.lua"
